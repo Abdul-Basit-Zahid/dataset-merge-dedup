@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "dataset-merge-dedup",
+    "title": "Merge Datasets & Remove Duplicates",
+    "description": "Merge scraper datasets and remove duplicate rows. Matches the same link, email or phone written differently, on all chosen fields or any one of them. Keep the first, last or most complete row and fill its gaps. A mistyped field stops the run before you pay.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": { "dataset": "./dataset_schema.json" },
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}

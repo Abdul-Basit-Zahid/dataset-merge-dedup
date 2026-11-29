@@ -1,0 +1,91 @@
+{
+    "title": "Merge Datasets & Remove Duplicates",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "datasetIds": {
+            "title": "Datasets",
+            "type": "array",
+            "description": "The datasets to merge, read in this order.",
+            "editor": "resourcePicker",
+            "resourceType": "dataset",
+            "resourcePermissions": ["READ"]
+        },
+        "rows": {
+            "title": "Rows",
+            "type": "array",
+            "description": "Optional: rows typed or pasted as JSON, added after the datasets. The example shows what counts as a duplicate; clear it when you use datasets.",
+            "editor": "json",
+            "prefill": [
+                { "name": "Ann Lee", "email": "Ann@Example.com", "website": "https://www.example.com/ann/?utm_source=x" },
+                { "name": "Ann Lee", "email": "ann@example.com ", "phone": "+1 (555) 010-2000" },
+                { "name": "Bo Chan", "email": "bo@example.org", "website": "https://example.org/bo" }
+            ]
+        },
+        "fields": {
+            "title": "Compare these fields",
+            "type": "array",
+            "description": "Which fields make two rows the same, for example url, or email and phone. Use dots for nested fields (company.name). Empty compares the whole row.",
+            "editor": "stringList",
+            "prefill": ["email"],
+            "sectionCaption": "What counts as a duplicate"
+        },
+        "matchMode": {
+            "title": "With several fields",
+            "type": "string",
+            "description": "All: every field must be the same. Any: one same field is enough, so a shared email OR a shared phone joins rows.",
+            "editor": "select",
+            "enum": ["all", "any"],
+            "enumTitles": ["All fields must match", "Any one field is enough"],
+            "default": "all"
+        },
+        "normalizeValues": {
+            "title": "Treat different spellings as the same",
+            "type": "boolean",
+            "description": "Ignores extra spaces; in web links, ignores http/https, www, a final slash and tracking parameters; in phone fields, compares digits only.",
+            "default": true
+        },
+        "ignoreCase": {
+            "title": "Ignore capital letters",
+            "type": "boolean",
+            "description": "Applies to text. Emails always ignore capitals when spellings are treated as the same; the path in a web link never does.",
+            "default": true
+        },
+        "keep": {
+            "title": "Which duplicate to keep",
+            "type": "string",
+            "editor": "select",
+            "description": "Most complete keeps the row with the most filled values.",
+            "enum": ["first", "last", "most-complete"],
+            "enumTitles": ["First", "Last (newest, if you list datasets oldest first)", "Most complete"],
+            "default": "first",
+            "sectionCaption": "Output"
+        },
+        "fillEmptyFields": {
+            "title": "Fill gaps from duplicates",
+            "type": "boolean",
+            "description": "Copies values the kept row is missing from its duplicates. Values it already has are not replaced.",
+            "default": false
+        },
+        "addDuplicateCount": {
+            "title": "Add duplicate count",
+            "type": "boolean",
+            "description": "Adds _duplicateCount: how many rows became this one.",
+            "default": false
+        },
+        "addSource": {
+            "title": "Add source",
+            "type": "boolean",
+            "description": "Adds _source: the dataset the kept row came from.",
+            "default": false
+        },
+        "datasetId": {
+            "title": "Dataset from an integration",
+            "type": "string",
+            "description": "When this Actor runs after another one, use {{resource.defaultDatasetId}}. It is added to the datasets above.",
+            "editor": "resourcePicker",
+            "resourceType": "dataset",
+            "resourcePermissions": ["READ"]
+        }
+    }
+}

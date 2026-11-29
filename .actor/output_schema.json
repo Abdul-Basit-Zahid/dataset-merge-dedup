@@ -1,0 +1,8 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Merged rows",
+    "properties": {
+        "rows": { "type": "string", "title": "Unique rows", "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview" },
+        "summary": { "type": "string", "title": "Summary", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT" }
+    }
+}
