@@ -85,6 +85,12 @@ try {
     let batch = [];
     const flush = async () => {
         if (!batch.length || limitReached) return;
+        // Checked first: when nothing is left, a paid push charges one row over the limit.
+        if (ppe && Actor.getChargingManager().calculateMaxEventChargeCountWithinLimit(EVENT) < 1) {
+            limitReached = true;
+            batch = [];
+            return;
+        }
         if (ppe) {
             // Saves only as many rows as the spending limit allows, and charges for those.
             const result = await Actor.pushData(batch, EVENT);

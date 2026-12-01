@@ -85,6 +85,18 @@ test('the spending limit stops the output, and resurrecting finishes it without 
     done(storage);
 });
 
+test('a limit that ends exactly on a batch boundary never charges one row extra', async () => {
+    const storage = newStorage();
+    writeDataset(storage, 'src', people(0, 600));
+    // Rows are written in batches of 500, so 500 dollars runs out exactly after the first batch.
+    const run = await runActor(storage, { datasetIds: ['src'], fields: ['email'] }, { ACTOR_MAX_TOTAL_CHARGE_USD: '500' });
+    assert.equal(run.code, 0, run.log);
+    assert.match(run.log, /Stopped at your maximum cost: 500 of 600/);
+    assert.equal(readItems(storage, 'default').length, 500);
+    assert.equal(charged(storage), 500);
+    done(storage);
+});
+
 test('the untouched example input works', async () => {
     const storage = newStorage();
     const properties = JSON.parse(fs.readFileSync(new URL('../.actor/input_schema.json', import.meta.url))).properties;
